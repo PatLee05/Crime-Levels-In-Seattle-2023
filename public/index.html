@@ -9,7 +9,7 @@
     <title>Starter repository</title>
 
     <!-- Uncomment if using d3: -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 
     <!-- Uncomment if using Vega-Lite -->
     <!-- <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
@@ -31,6 +31,37 @@
       </p>
     </header>
 
+    <section>
+      <div id="observablehq-viewof-time-ca8705cf"></div>
+      <div id="observablehq-viewof-time-9434277c"></div>
+      <div id="observablehq-chart-9434277c"></div>
+      <div id="observablehq-func-9434277c"></div>
+      <style>
+        /* Style for the white box around the function output */
+        #observablehq-func-9434277c {
+          display: none; /* Hide the function output */
+          background-color: white; /* White background */
+          border: 1px solid #ccc; /* Light grey border */
+          padding: 10px; /* Padding inside the box */
+          margin: 10px 0; /* Margin to separate from other elements */
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+      </style>
+      <p>Credit: <a href="https://observablehq.com/d/bc371891492fed17">What is the most dangerous district in Seattle throughout the day (2023)? by CSE 442</a></p>
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+      <script type="module">
+      import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+      import define from "https://api.observablehq.com/d/bc371891492fed17.js?v=4";
+      new Runtime().module(define, name => {
+        if (name === "viewof time") return new Inspector(document.querySelector("#observablehq-viewof-time-9434277c"));
+        if (name === "chart") return new Inspector(document.querySelector("#observablehq-chart-9434277c"));
+        if (name === "func") return new Inspector(document.querySelector("#observablehq-func-9434277c"));
+      });
+      </script>
+
+    </section>
+
     <footer>
       <p>
         <a href="https://gitlab.cs.washington.edu/cse442/24au/a3/area-codes-pea"
@@ -46,5 +77,6 @@
     </footer>
 
     <script src="main.js"></script>
+    <script src="d3.js"></script>
   </body>
 </html>
