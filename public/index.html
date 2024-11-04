@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -24,44 +24,35 @@
   <body>
     <header>
       <h1><a href=".">What is the most dangerous district in Seattle throughout the day (2023)?</a></h1>
+      <h1><a href=".">Tracking Crime by the Hour (2023)</a></h1>
 
       <p>
-        <strong>Team Members</strong>: Elise Poniman, Angelique Suwitono,
+        <strong>Team Members</strong>: Angelique V. Suwitono, Elise Poniman,
         Patricia Lee
       </p>
     </header>
 
+    <!-- Title -->
+    <h1>What is the most dangerous district in Seattle throughout the day (2023)?</h1>
+    <h1>Tracking Crime by the Hour (2023)</h1>
+
     <section>
-      <h1>What is the most dangerous district in Seattle throughout the day (2023)?</h1>
       <p>Select time:</p>
-      <div id="observablehq-viewof-time-ca8705cf"></div>
-      <div id="observablehq-viewof-time-9434277c"></div>
-      <div id="observablehq-chart-9434277c"></div>
-      <div id="observablehq-func-9434277c"></div>
-      <style>
-        /* Style for the white box around the function output */
-        #observablehq-func-9434277c {
-          display: none; /* Hide the function output */
-          background-color: white; /* White background */
-          border: 1px solid #ccc; /* Light grey border */
-          padding: 10px; /* Padding inside the box */
-          margin: 10px 0; /* Margin to separate from other elements */
-          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-        }
-      </style>
-      <p>Credit: <a href="https://observablehq.com/d/bc371891492fed17">What is the most dangerous district in Seattle throughout the day (2023)? by CSE 442</a></p>
-      
+      <p style="color:Tomato;"><small><i>*Note: The scrubber can only play when the map is zoomed out.</i></small></p>
+
+      <div id="observablehq-viewof-time-57d221c0"></div>
+      <div id="observablehq-chart-57d221c0"></div>
+      <p>Credit: <a href="https://observablehq.com/d/fa55058627c624ef">What is the most dangerous district in Seattle throughout the day (2023)? by Jeffrey Heer</a></p>
+
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
       <script type="module">
       import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
-      import define from "https://api.observablehq.com/d/bc371891492fed17.js?v=4";
+      import define from "https://api.observablehq.com/d/fa55058627c624ef.js?v=4";
       new Runtime().module(define, name => {
-        if (name === "viewof time") return new Inspector(document.querySelector("#observablehq-viewof-time-9434277c"));
-        if (name === "chart") return new Inspector(document.querySelector("#observablehq-chart-9434277c"));
-        if (name === "func") return new Inspector(document.querySelector("#observablehq-func-9434277c"));
+        if (name === "viewof time") return new Inspector(document.querySelector("#observablehq-viewof-time-57d221c0"));
+        if (name === "chart") return new Inspector(document.querySelector("#observablehq-chart-57d221c0"));
       });
       </script>
-
     </section>
 
     <footer>
