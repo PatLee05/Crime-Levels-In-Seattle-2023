@@ -6,7 +6,7 @@
     <!-- Uncomment if you want your page to NOT be indexed by search engines: -->
     <!-- <meta name="robots" content="none"> -->
     <link rel="stylesheet" href="style.css" />
-    <title>Starter repository</title>
+    <title>What Is the Crime Level in Each Seattle District Throughout the Day (2023)?</title>
 
     <!-- Uncomment if using d3: -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -23,7 +23,7 @@
 
   <body>
     <header>
-      <h1><a href=".">What is the crime level in each Seattle district throughout the day (2023)?</a></h1>
+      <h1><a href=".">What Is the Crime Level in Each Seattle District Throughout the Day (2023)?</a></h1>
 
       <p>
         <strong>Team Members</strong>: Angelique V. Suwitono, Elise Poniman,
@@ -31,9 +31,9 @@
       </p>
     </header>
 
-    <!-- Title -->
-
-    <section class="centered-container">
+    <!-- Visualization -->
+    <section class="visualization">
+      <br>
       <p>Select time:</p>
     
       <div id="observablehq-viewof-time-35f28d63"></div>
@@ -48,6 +48,48 @@
           if (name === "chart") return new Inspector(document.querySelector("#observablehq-chart-35f28d63"));
         });
       </script>
+    </section>
+
+    <!-- Write Up -->
+    <section class="writeup">
+      <hr>
+      <br>
+      <h3><strong>
+        Rationale for Design Decision
+      </strong></h3>
+      <br>
+      <p>
+        Our team chose the topic of crimes in Seattle. At first, we decided on locating area codes in Seattle, but we unanimously decided that there would not be a lot of possible data interactions if we chose it. We then had the idea of tracking crimes because we were talking about how some areas in Seattle seem safer than others. Luckily, we got a comprehensive dataset from <a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5/about_data">Seattle Open Data</a>. Since there is a lot of crime data over the years, we decided to only use the data in 2023 because it would give us a fairly recent view of the situation and give us a whole year's worth of data.<br><br>In our visualization, we employ hue/color encoding to show the intensity of crimes in Seattle based on the number of crimes in 2023 by the hour. We chose a gradient of light blue to dark red to indicate no occurrence to high occurrence. Those colors were intentionally chosen due to the cultural convention of blue being a calming color and red being a violent color. We also took into account users with color vision deficiency by avoiding red-green contrasts/gradients and made it so that the color scheme is still visible in monochrome by making the gradient from light to dark colors.<br><br>We wanted users to be able to display additional information if they wanted. This was implemented as a hover feature that gives the number of crime occurrences in total and in specific categories beside the map. We also wanted the ability to observe if there are patterns or trends as the day goes on. This was done by implementing the scrubber that selects and automatically progresses (when pressing play) the hours of the day. We chose this interaction technique because using a time slider allows users to observe how crime patterns change over the course of a day. As users move the slider, they can watch how crime intensity and types shift by the hour, spotting patterns like certain crimes spiking at specific times, for example, this visualization shows that the safest hour in Seattle is at 6 am. It works well with the color encoding feature because users can see how safe each district is per hour easily due to the color and color darkness contrast.<br><br>We tried implementing all possible techniques, such as plotting the coordinates of the crime location, color range to show the intensity of the crime in each area, the time slider, revealing additional information when hovering, and the ability to pick categories of the crime to include. We were most confident that we could properly implement the color range, time slider, and additional information features, so we decided on those three.<br><br>We lost a lot of time trying to implement a zoom feature for our visualization. The idea was that the users could click on a district and it would zoom in on that district and show the details of the crimes. However, it was lagging and glitchy, and the slider was not working when zoomed in, which could reduce user satisfaction. We tried but couldn't fix it and thought it wasn't necessary, so ultimately, we decided to take that feature out.</p>
+
+      <br>
+      <h3><strong>
+        Development Process Overview
+      </strong></h3>
+      <br>
+      <p>
+        We first discussed what topic we wanted to focus on for this project. After looking at several example visualizations, we settled on tracking the number of crimes in Seattle by the hour. Since the dataset was huge (1.15 million, according to the website), we narrowed it down to just the crimes in 2023. In order to make it more concise, we included only violent crimes, such as assault offenses, homicide offenses, kidnapping/abduction, and sex offenses.<br><br>Though everyone took part in almost everything, Angelique focused on developing the interactive features. Elise created the map of Seattle and debugged errors during the initial map zoom interface. Patricia managed the data sorting and web publishing. It took us approximately 45 hours to finish our application.<br><br>We took the most time to implement the interaction techniques for the map. One of our challenges during the development process was our lack of understanding regarding how Vega-lite and d3 work, therefore we switched between the two before deciding to use d3 because Vega-lite has limited interactions. Due to the fact that there were features and techniques that we wanted but weren't taught in class, we often looked to the internet and ChatGPT for possible help. The internet provided us with a lot of useful sources (linked below) for understanding Vega-lite and d3, creating the map, plotting the borders, creating and editing the legend, etc. We also used ChatGPT to understand the logic of the interaction in d3. For example, when we wanted to implement the zoom feature in our previous implementation, one of our mistakes was to zoom first then pan the focus to the district selection, which doesn't work. Later, we realized that we should pan the screen to the region first before zooming to that district. In the current implementation, initially, we put all of the information in the tooltip, but it is still lagging because the list refreshes every time the slider changes, therefore we decided to put the information in the form of text beside the map instead which significantly reduced lag.
+      </p>
+      <br>
+      <h3><strong>
+        References
+      </strong></h3>
+      <br>
+      
+      <ul>
+        <li><a href="https://vega.github.io/vega-lite-api/">Vega-Lite JavaScript API Documentation</a>, Vega-Lite</li>
+        <li><a href="https://observablehq.com/@vega/vega-lite-api-v5">Vega-Lite API 5</a>, Jeff Heer, 2021</li>
+        <li><a href="https://observablehq.com/@uwdata/data-visualization-curriculum">Vega-Lite Data Visualization Curriculum</a>, Jeff Heer, Dominik Moritz, Jake VanderPlas, and Brock Craft.</li>
+        <li><a href="https://vega.github.io/vega-lite/tutorials/getting_started.html">Introduction to Vega-Lite</a>, Vega-Lite Docs</li>
+        <li><a href="https://observablehq.com/collection/@vega/vega-lite-api">A collection of Vega-Lite examples in Observable</a>, Vega</li>
+        <li><a href="https://observablehq.com/collection/@observablehq/observable-for-vega-lite">Observable for Vega-Lite</a>, Observable</li>
+        <li><a href="https://youtu.be/ZV_Yjcs5WtM">Vega-Lite in Observable: A Crash Course</a>, Observable video on YouTube</li>
+        <li><a href="https://vega.github.io/vega-lite/examples/">Vega-Lite Example Gallery</a>, Vega-Lite Docs</li>
+        <li><a href="https://observablehq.com/@mitvis/intro-vega-lite">Intro to Vega-Lite</a>, MIT Visualization Group</li>
+        <li><a href="https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::neighborhood-map-atlas-districts/about">Neighborhood Map Atlas Districts</a>, Seattle GeoData</li>
+        <li><a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5/about_data">Seattle Crime Data: 2008-Present</a>, Seattle Open Data</li>
+        <li><a href="https://observablehq.com/@jonfroehlich/creating-interactive-choropleths-in-vega-lite">Creating Interactive Choropleths in Vega-Lite</a>, Jon E. Froehlich</li>
+        <li><a href="https://observablehq.com/@slowkow/vertical-color-legend">Vertical Color Legend</a>, Kamil Slowikowski</li>
+      </ul>
     </section>
 
     <footer>
